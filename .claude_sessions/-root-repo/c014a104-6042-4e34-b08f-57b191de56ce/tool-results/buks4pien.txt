@@ -1,0 +1,209 @@
+Free LLM APIs let you prototype chatbots, copilots, and AI agents without committing to enterprise spend on day one. This tutorial shows you how to shortlist the most useful options, compare Anthropic, Gemini, and open-model endpoints realistically, and build a small, repeatable evaluation workflow with Weights & Biases Weave so you can choose on evidence instead of hype. The repository referenced throughout focuses specifically on hosted LLM APIs with permanent free tiers, which makes it a strong starting point for practical experimentation. ([github.com](https://github.com/mnfst/awesome-free-llm-apis))
+This guide treats "awesome free llm apis" broadly enough to include meaningful no-cost access paths such as permanent quotas, small but usable recurring limits, and a few trial-style ecosystems where the developer experience is still worth understanding. Along the way, you will see where Anthropic and Gemini fit, how open-model APIs differ from frontier-model APIs, which choices work best for AI agents, and how to benchmark them with Weights & Biases Weave. ([github.com](https://github.com/mnfst/awesome-free-llm-apis))
+Free tiers change often. So instead of memorizing one pricing snapshot, you should learn a durable evaluation method: define your tasks, normalize prompts, measure quality and latency, inspect traces, and keep a fallback plan. That mindset will outlast any single quota page. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+A permanent free tier usually resets daily or monthly and is the most dependable option for learning and small prototypes. The repository includes examples like Google Gemini, Cohere, Mistral, Groq, and OpenRouter under this style of access, with concrete rate-limit notes and model examples. Gemini's official quota page, for example, documents a free tier with model-specific RPM, TPM, and RPD limits. ([github.com](https://github.com/mnfst/awesome-free-llm-apis))
+Open-source endpoints add a third model. Hugging Face exposes many open models through routed inference, but the official pricing page says free users receive a small monthly credit allocation, currently listed as $0.10 and subject to change. That means open models can be cheap to explore without being permanently free at meaningful scale. OpenAI belongs in an honorable-mention category here because any free access tends to be temporary, limited, partner-specific, or promotional rather than a dependable permanent tier. ([huggingface.co](https://huggingface.co/docs/api-inference/en/pricing?utm_source=<set>
+An awesome free API is usable enough for real work, not just technically available. Start with output quality, then check latency, documentation quality, multimodal support, context window, tool calling, privacy posture, and upgrade path. Claude is often attractive for writing-heavy and safety-conscious tasks, Gemini for multimodal workflows, Hugging Face for breadth across model families, Groq for speed, and Cohere for business-oriented language and retrieval patterns. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+| Google Gemini | Permanent free tier | Multimodal + Google ecosystem | Region/policy constraints, quotas | Image-aware apps, multimodal agents |
+| Hugging Face Inference API | Small recurring credits | Huge model variety | Small credits, variable latency | Open-model discovery |
+| Cohere | Free, rate-limited trial access | Retrieval-friendly enterprise APIs | Best for experimentation first | RAG, search, summarization |
+| GroqCloud | Permanent free tier on selected models | Very low latency | Catalog and quota trade-offs | Demos, copilots, agent loops |
+| OpenRouter / Together AI | Mixed free and trial availability | Routing and comparison | Availability changes quickly | Multi-model experiments |
+## Google Gemini API
+Gemini is one of the strongest starting points because it combines multimodal input, broad developer documentation, and a clear path from Google AI Studio experimentation to paid usage through Google Cloud billing. Google's quota docs list free-tier limits by model, and its pricing page distinguishes free-tier usage from paid-tier usage. That makes it a good fit for chat apps, image-aware assistants, document pipelines, and lightweight AI agents that need function calling or structured responses. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+Who should choose Gemini? Pick it when your workflow needs text plus images, when you want one ecosystem for prototyping and scaling, or when you expect to benefit from Google tooling over time. The main caveats are quota ceilings, regional availability constraints, and ecosystem lock-in if you deeply depend on Google-specific features. The repository also notes that Gemini free-tier access is unavailable in the EU, UK, and Switzerland, which is a concrete example of why region checks matter. ([github.com](https://github.com/mnfst/awesome-free-llm-apis))
+client =<set>
+    model=<set>
+That example is useful because it gives you a fast baseline for later evaluation runs in Weave. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+What is Claude best at? Writing-heavy assistants, synthesis across large context windows, policy-aware workflows, and sensitive assistant use cases where refusal behavior and guardrails matter. Compared with Gemini, Claude is usually less about multimodal breadth and more about careful reasoning and alignment. Compared with open models, it offers less raw flexibility but usually more provider-level safety controls. ([docs.anthropic.com](https://docs.anthropic.com/en/api/rate-limits?utm_source=<set>
+## Hugging Face Inference API
+Hugging Face is the best place in this shortlist for breadth. Its inference platform gives you access to many model families, including Meta Llama, Mistral, and other open-source LLMs, through a single developer workflow. The official pricing docs say every free user receives monthly credits, which supports experimentation but not sustained high-volume use. ([huggingface.co](https://huggingface.co/docs/api-inference/en/pricing?utm_source=<set>
+Why use Hugging Face instead of a single-vendor API? Flexibility. You can sample many open models quickly, discover what works for your task, and avoid deciding too early that one vendor's defaults define your stack. The trade-off is more evaluation work: model quality varies a lot, latency can be inconsistent, and the best model for one task may be mediocre for another. ([huggingface.co](https://huggingface.co/docs/api-inference/en/pricing?utm_source=<set>
+pip install huggingface_hub openai weave wandb
+    api_key=<set>
+    base_url=<set>
+This is a good default when you want to test open-model families side by side without writing separate SDK code for each. ([huggingface.co](https://huggingface.co/docs/api-inference/en/pricing?utm_source=<set>
+## Cohere API
+Cohere deserves a place on the shortlist because it is especially practical for enterprise-style language tasks, including summarization, search, embeddings, and retrieval-augmented generation. Cohere's docs say every user receives a free, rate-limited trial key upon registration, which makes it a strong evaluation option for business workflows even if you would not treat it as a forever-free backend. ([docs.cohere.com](https://docs.cohere.com/v1/docs/going-live?utm_source=<set>
+When is Cohere a better fit than a flashy general-purpose model? When you care about predictable APIs, business tone, and retrieval-friendly workflows more than frontier-model hype. If you are building RAG, internal search, or summarization for enterprise content, Cohere is often worth benchmarking even when it is not the most talked-about provider. ([docs.cohere.com](https://docs.cohere.com/v1/docs/going-live?utm_source=<set>
+pip install cohere weave wandb
+import cohere
+co =<set>
+That gives you a retrieval-friendly baseline to compare against Gemini, Claude, and open models in the same Weave project. ([docs.cohere.com](https://docs.cohere.com/v1/docs/going-live?utm_source=<set>
+## GroqCloud and other speed-first open-model APIs
+Speed-first providers are exciting because they make open-model inference feel responsive enough for demos, copilots, and repeated AI-agent loops. The repository lists Groq with concrete free-tier notes and highlights that many other listed endpoints are OpenAI SDK-compatible unless otherwise noted. Groq's main advantage is low latency; its main caveat is that speed alone does not guarantee stronger reasoning or better reliability. ([github.com](https://github.com/mnfst/awesome-free-llm-apis))
+If speed matters more than raw reasoning, prioritize Groq and similar providers for interactive experiences where a slower but slightly smarter answer would hurt usability. Compared with Hugging Face, you get less breadth; compared with Claude or Gemini, you usually get less frontier-model polish. But for responsive prototypes, Groq is often one of the fastest paths to a good user experience. ([github.com](https://github.com/mnfst/awesome-free-llm-apis))
+    api_key=<set>
+    base_url=<set>
+## OpenRouter, Together AI, and honorable mentions
+Routing layers such as OpenRouter are helpful because they expose many models behind one interface and make fallbacks easier to test. The repository notes OpenRouter's free-model router and model-fallback support, which is highly relevant for AI-agent stacks and resilience experiments. Together AI belongs in the same discussion space as a hosted open-model hub, but any claims about exactly which models are free at a given moment should be verified directly before use. ([github.com](https://github.com/mnfst/awesome-free-llm-apis))
+    api_key=<set>
+    base_url=<set>
+    model=<set>
+# Anthropic vs Gemini vs open-source APIs
+Most readers do not need one "best" model. They need the right trade-off between safety, multimodality, openness, latency, and cost path. If you keep the decision grounded in your target workflow, you can usually pick a shortlist in under five minutes. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+| Dimension | Anthropic Claude | Google Gemini | Open-source APIs via HF/Groq/OpenRouter |
+That table is a practical starting point, not a substitute for evaluation. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+Anthropic often leads the safety conversation, Gemini aims for a balanced platform approach, and open models usually give you more direct control with fewer provider-level guardrails. For sensitive workflows, Claude is often the safest default starting point, but that comes with less flexibility and usually less generous ongoing free access. ([docs.anthropic.com](https://docs.anthropic.com/en/api/rate-limits?utm_source=<set>
+Open models are not automatically unsafe, but you carry more responsibility. You may get more room to tune prompts, schemas, and routing logic, yet less help from the provider when something goes wrong. That trade-off is worth it for many teams, especially when portability matters. ([huggingface.co](https://huggingface.co/docs/api-inference/en/pricing?utm_source=<set>
+Gemini is usually the strongest choice when text, images, and tool use need to work together. Claude is often favored for long-form reasoning and careful synthesis, while open models vary widely by host and model family. That means the best API for images, documents, and tool-using agents depends on whether your bottleneck is modality support, reasoning depth, or deployment freedom. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+- Image triage agent: Gemini is often the cleanest first choice because multimodal handling is central to the platform.
+- Coding copilot: fast open models on Groq or routed open models on Hugging Face can be a great budget experiment, especially when paired with retrieval and validation.
+Function calling, structured output, context-window size, and document understanding all matter more than generic benchmark rank when you build these workflows. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+Can you use a free LLM API in production? Sometimes, but carefully. Low-traffic internal tools, demos, and controlled pilots can work fine. User-facing apps with unpredictable demand usually outgrow free limits quickly, especially when retries, agent loops, and multi-turn sessions multiply request volume. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+- Chat-heavy agents: Claude or Gemini
+- Research agents: Claude, Gemini, or retrieval-backed open models
+- Coding agents: fast open models plus validation, with Claude or Gemini as escalation
+- Multimodal agents: Gemini first
+- Low-budget experiments: Groq, Hugging Face, OpenRouter free routes
+For chat support and general assistant behavior, Claude is often best for writing quality and careful tone, while Gemini is an excellent all-rounder with stronger multimodal upside. For research copilots, both are strong, but Claude often shines on synthesis-heavy prompts. For coding helpers, strong open models can be surprisingly competitive when you add retrieval, tests, and structured validation. ([docs.anthropic.com](https://docs.anthropic.com/en/api/rate-limits?utm_source=<set>
+- Best for multimodal assistance: Gemini
+- Best budget experiment: Groq-hosted or Hugging Face-routed open models
+- Best retrieval-oriented enterprise flavor: Cohere
+RAG changes the choice because retrieval reduces the need for one model to "know everything." That often makes open models more viable than people expect. ([docs.cohere.com](https://docs.cohere.com/v1/docs/going-live?utm_source=<set>
+Tool-using agents depend on reliable formatting, low retry rates, and predictable function-calling behavior. Gemini deserves a prominent place here because multimodal handling is a core part of the platform, but Claude and open-model stacks can still work well for document tools, browser agents, support triage, and form-filling assistants when you constrain the task carefully. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+Many teams eventually mix models: a fast open model for routing or first pass, a stronger reasoning model for hard cases, and a fallback route for resilience. This can reduce cost, keep latency low, and protect you from provider-specific outages or quota cliffs. OpenRouter's routing and fallback features make this pattern especially easy to prototype. ([github.com](https://github.com/mnfst/awesome-free-llm-apis))
+The workflow below is vendor-neutral. You can compare Gemini, Anthropic, Cohere, and open-model endpoints fairly by normalizing prompts and logging all runs in one place. Keep the eval set small and realistic so you learn faster. ([weave-docs.wandb.ai](https://weave-docs.wandb.ai/reference/gen_notebooks/intro_notebook/?utm_source=<set>
+        "prompt": "Summarize the trade-offs between Gemini, Claude, and open-model APIs in 4 bullets.",
+## Step 2: connect Gemini, Claude, and open-model endpoints
+The fairest setup keeps system prompts, user prompts, and retry policy aligned across providers. Because the repository notes that most listed endpoints are OpenAI SDK-compatible unless otherwise noted, a useful pattern is to normalize around one interface where possible and only branch where an official SDK is clearly better, such as Gemini or Anthropic. ([github.com](https://github.com/mnfst/awesome-free-llm-apis))
+pip install weave wandb openai anthropic google-genai cohere pydantic python-dotenv
+groq_client =<set>
+    api_key=<set>
+    base_url=<set>
+hf_client =<set>
+    api_key=<set>
+    base_url=<set>
+gemini_client =<set>
+def call_groq(prompt: str, model: str =<set>
+    response =<set>
+        "provider": "groq",
+    response =<set>
+        "provider": "huggingface",
+def call_gemini(prompt: str, model: str =<set>
+    response =<set>
+        "provider": "gemini",
+Weave traces are where this gets more useful than a spreadsheet. The docs show that Weave can automatically patch common LLM libraries such as `openai`, `anthropic`, `cohere`, and `mistral`, and that `@weave.op` can capture your own function-level workflow around them. That means you can inspect not just the final answer but also timing, retries, intermediate operations, and provider metadata in one place. ([weave-docs.wandb.ai](https://weave-docs.wandb.ai/guides/tracking/tracing?utm_source=<set>
+    if provider_name =<set>
+        result =<set>
+    elif provider_name =<set>
+        result =<set>
+    elif provider_name =<set>
+providers =<set>
+Once your runs are logged, choose a primary API for the narrowest real use case you care about, not for every possible benchmark category. Then choose a fallback provider and a reevaluation cadence. Monthly is a good default for free-tier experiments because quotas, model defaults, and policy behavior can change quickly. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+Why did your prototype work yesterday but fail today? Common reasons include rate caps, temporary queueing, model changes, provider-side throttling, or subtle output drift that only appears after repeated use. Anthropic documents rate-limit headers and usage tiers; Gemini publishes model-specific free-tier quotas; the repository lists many providers whose free quotas are modest by design. ([docs.anthropic.com](https://docs.anthropic.com/en/api/rate-limits?utm_source=<set>
+To avoid getting stuck with one provider, keep adapters thin, prompts portable, and eval data reusable. Provider-specific tool schemas, moderation rules, and formatting quirks create hidden switching costs. An adapter layer like the one above makes migration from Gemini to Claude or to open-model APIs slower than a config flip, but much less painful than a rewrite. ([github.com](https://github.com/mnfst/awesome-free-llm-apis))
+Routing layers such as OpenRouter can reduce some lock-in by standardizing access, but they introduce their own dependency and availability trade-offs. Use them as a portability tool, not as an excuse to skip direct evaluation of the providers underneath. ([github.com](https://github.com/mnfst/awesome-free-llm-apis))
+Gemini is one of the easiest starting points because it combines an official free tier, good docs, and a clear path from Google AI Studio to Google Cloud. Groq is another strong beginner option when speed matters. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+Is Gemini better than Anthropic for AI agents?  
+For multimodal and tool-heavy agent workflows, often yes. For writing-heavy, safety-sensitive, or careful reasoning tasks, Claude is often the better benchmark target. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+Sometimes, for small internal tools or controlled pilots. For public apps or unpredictable traffic, free-tier limits usually become a bottleneck quickly. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+Not automatically. Open models can improve control, but hosted open-model endpoints still have provider terms, logs, and routing behavior you must review. ([huggingface.co](https://huggingface.co/docs/api-inference/en/pricing?utm_source=<set>
+Groq and other speed-first open-model providers are often among the strongest choices for low-latency inference, but speed does not guarantee the best reasoning. ([github.com](https://github.com/mnfst/awesome-free-llm-apis))
+The best free LLM API depends on the task, not the loudest brand. Gemini is a strong default for multimodal experiments, Claude is excellent for safety-oriented reasoning and writing-heavy tasks, open models are great for flexibility and portability, and speed-first APIs like Groq are ideal for low-latency demos and agent loops. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+Before you implement anything real, verify current quotas, region restrictions, privacy terms, and upgrade paths on the provider pages. Free access is a great starting point, but disciplined evaluation is what turns it into a reliable build strategy. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+Free LLM APIs let you prototype chatbots, copilots, and AI agents without committing to enterprise spend on day one. This tutorial shows you how to shortlist the most useful options, compare Anthropic, Gemini, and open-model endpoints realistically, and build a small, repeatable evaluation workflow with Weights & Biases Weave so you can choose on evidence instead of hype. The repository referenced throughout focuses specifically on hosted LLM APIs with permanent free tiers, which makes it a strong starting point for practical experimentation. ([github.com](https://github.com/mnfst/awesome-free-llm-apis))
+This guide treats "awesome free llm apis" broadly enough to include meaningful no-cost access paths such as permanent quotas, small but usable recurring limits, and a few trial-style ecosystems where the developer experience is still worth understanding. Along the way, you will see where Anthropic and Gemini fit, how open-model APIs differ from frontier-model APIs, which choices work best for AI agents, and how to benchmark them with Weights & Biases Weave. ([github.com](https://github.com/mnfst/awesome-free-llm-apis))
+Free tiers change often. So instead of memorizing one pricing snapshot, you should learn a durable evaluation method: define your tasks, normalize prompts, measure quality and latency, inspect traces, and keep a fallback plan. That mindset will outlast any single quota page. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+A permanent free tier usually resets daily or monthly and is the most dependable option for learning and small prototypes. The repository includes examples like Google Gemini, Cohere, Mistral, Groq, and OpenRouter under this style of access, with concrete rate-limit notes and model examples. Gemini's official quota page, for example, documents a free tier with model-specific RPM, TPM, and RPD limits. ([github.com](https://github.com/mnfst/awesome-free-llm-apis))
+Open-source endpoints add a third model. Hugging Face exposes many open models through routed inference, but the official pricing page says free users receive a small monthly credit allocation, currently listed as $0.10 and subject to change. That means open models can be cheap to explore without being permanently free at meaningful scale. OpenAI belongs in an honorable-mention category here because any free access tends to be temporary, limited, partner-specific, or promotional rather than a dependable permanent tier. ([huggingface.co](https://huggingface.co/docs/api-inference/en/pricing?utm_source=<set>
+An awesome free API is usable enough for real work, not just technically available. Start with output quality, then check latency, documentation quality, multimodal support, context window, tool calling, privacy posture, and upgrade path. Claude is often attractive for writing-heavy and safety-conscious tasks, Gemini for multimodal workflows, Hugging Face for breadth across model families, Groq for speed, and Cohere for business-oriented language and retrieval patterns. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+| Google Gemini | Permanent free tier | Multimodal + Google ecosystem | Region/policy constraints, quotas | Image-aware apps, multimodal agents |
+| Hugging Face Inference API | Small recurring credits | Huge model variety | Small credits, variable latency | Open-model discovery |
+| Cohere | Free, rate-limited trial access | Retrieval-friendly enterprise APIs | Best for experimentation first | RAG, search, summarization |
+| GroqCloud | Permanent free tier on selected models | Very low latency | Catalog and quota trade-offs | Demos, copilots, agent loops |
+| OpenRouter / Together AI | Mixed free and trial availability | Routing and comparison | Availability changes quickly | Multi-model experiments |
+## Google Gemini API
+Gemini is one of the strongest starting points because it combines multimodal input, broad developer documentation, and a clear path from Google AI Studio experimentation to paid usage through Google Cloud billing. Google's quota docs list free-tier limits by model, and its pricing page distinguishes free-tier usage from paid-tier usage. That makes it a good fit for chat apps, image-aware assistants, document pipelines, and lightweight AI agents that need function calling or structured responses. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+Who should choose Gemini? Pick it when your workflow needs text plus images, when you want one ecosystem for prototyping and scaling, or when you expect to benefit from Google tooling over time. The main caveats are quota ceilings, regional availability constraints, and ecosystem lock-in if you deeply depend on Google-specific features. The repository also notes that Gemini free-tier access is unavailable in the EU, UK, and Switzerland, which is a concrete example of why region checks matter. ([github.com](https://github.com/mnfst/awesome-free-llm-apis))
+client =<set>
+    model=<set>
+That example is useful because it gives you a fast baseline for later evaluation runs in Weave. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+What is Claude best at? Writing-heavy assistants, synthesis across large context windows, policy-aware workflows, and sensitive assistant use cases where refusal behavior and guardrails matter. Compared with Gemini, Claude is usually less about multimodal breadth and more about careful reasoning and alignment. Compared with open models, it offers less raw flexibility but usually more provider-level safety controls. ([docs.anthropic.com](https://docs.anthropic.com/en/api/rate-limits?utm_source=<set>
+## Hugging Face Inference API
+Hugging Face is the best place in this shortlist for breadth. Its inference platform gives you access to many model families, including Meta Llama, Mistral, and other open-source LLMs, through a single developer workflow. The official pricing docs say every free user receives monthly credits, which supports experimentation but not sustained high-volume use. ([huggingface.co](https://huggingface.co/docs/api-inference/en/pricing?utm_source=<set>
+Why use Hugging Face instead of a single-vendor API? Flexibility. You can sample many open models quickly, discover what works for your task, and avoid deciding too early that one vendor's defaults define your stack. The trade-off is more evaluation work: model quality varies a lot, latency can be inconsistent, and the best model for one task may be mediocre for another. ([huggingface.co](https://huggingface.co/docs/api-inference/en/pricing?utm_source=<set>
+pip install huggingface_hub openai weave wandb
+    api_key=<set>
+    base_url=<set>
+This is a good default when you want to test open-model families side by side without writing separate SDK code for each. ([huggingface.co](https://huggingface.co/docs/api-inference/en/pricing?utm_source=<set>
+## Cohere API
+Cohere deserves a place on the shortlist because it is especially practical for enterprise-style language tasks, including summarization, search, embeddings, and retrieval-augmented generation. Cohere's docs say every user receives a free, rate-limited trial key upon registration, which makes it a strong evaluation option for business workflows even if you would not treat it as a forever-free backend. ([docs.cohere.com](https://docs.cohere.com/v1/docs/going-live?utm_source=<set>
+When is Cohere a better fit than a flashy general-purpose model? When you care about predictable APIs, business tone, and retrieval-friendly workflows more than frontier-model hype. If you are building RAG, internal search, or summarization for enterprise content, Cohere is often worth benchmarking even when it is not the most talked-about provider. ([docs.cohere.com](https://docs.cohere.com/v1/docs/going-live?utm_source=<set>
+pip install cohere weave wandb
+import cohere
+co =<set>
+That gives you a retrieval-friendly baseline to compare against Gemini, Claude, and open models in the same Weave project. ([docs.cohere.com](https://docs.cohere.com/v1/docs/going-live?utm_source=<set>
+## GroqCloud and other speed-first open-model APIs
+Speed-first providers are exciting because they make open-model inference feel responsive enough for demos, copilots, and repeated AI-agent loops. The repository lists Groq with concrete free-tier notes and highlights that many other listed endpoints are OpenAI SDK-compatible unless otherwise noted. Groq's main advantage is low latency; its main caveat is that speed alone does not guarantee stronger reasoning or better reliability. ([github.com](https://github.com/mnfst/awesome-free-llm-apis))
+If speed matters more than raw reasoning, prioritize Groq and similar providers for interactive experiences where a slower but slightly smarter answer would hurt usability. Compared with Hugging Face, you get less breadth; compared with Claude or Gemini, you usually get less frontier-model polish. But for responsive prototypes, Groq is often one of the fastest paths to a good user experience. ([github.com](https://github.com/mnfst/awesome-free-llm-apis))
+    api_key=<set>
+    base_url=<set>
+## OpenRouter, Together AI, and honorable mentions
+Routing layers such as OpenRouter are helpful because they expose many models behind one interface and make fallbacks easier to test. The repository notes OpenRouter's free-model router and model-fallback support, which is highly relevant for AI-agent stacks and resilience experiments. Together AI belongs in the same discussion space as a hosted open-model hub, but any claims about exactly which models are free at a given moment should be verified directly before use. ([github.com](https://github.com/mnfst/awesome-free-llm-apis))
+    api_key=<set>
+    base_url=<set>
+    model=<set>
+# Anthropic vs Gemini vs open-source APIs
+Most readers do not need one "best" model. They need the right trade-off between safety, multimodality, openness, latency, and cost path. If you keep the decision grounded in your target workflow, you can usually pick a shortlist in under five minutes. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+| Dimension | Anthropic Claude | Google Gemini | Open-source APIs via HF/Groq/OpenRouter |
+That table is a practical starting point, not a substitute for evaluation. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+Anthropic often leads the safety conversation, Gemini aims for a balanced platform approach, and open models usually give you more direct control with fewer provider-level guardrails. For sensitive workflows, Claude is often the safest default starting point, but that comes with less flexibility and usually less generous ongoing free access. ([docs.anthropic.com](https://docs.anthropic.com/en/api/rate-limits?utm_source=<set>
+Open models are not automatically unsafe, but you carry more responsibility. You may get more room to tune prompts, schemas, and routing logic, yet less help from the provider when something goes wrong. That trade-off is worth it for many teams, especially when portability matters. ([huggingface.co](https://huggingface.co/docs/api-inference/en/pricing?utm_source=<set>
+Gemini is usually the strongest choice when text, images, and tool use need to work together. Claude is often favored for long-form reasoning and careful synthesis, while open models vary widely by host and model family. That means the best API for images, documents, and tool-using agents depends on whether your bottleneck is modality support, reasoning depth, or deployment freedom. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+- Image triage agent: Gemini is often the cleanest first choice because multimodal handling is central to the platform.
+- Coding copilot: fast open models on Groq or routed open models on Hugging Face can be a great budget experiment, especially when paired with retrieval and validation.
+Function calling, structured output, context-window size, and document understanding all matter more than generic benchmark rank when you build these workflows. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+Can you use a free LLM API in production? Sometimes, but carefully. Low-traffic internal tools, demos, and controlled pilots can work fine. User-facing apps with unpredictable demand usually outgrow free limits quickly, especially when retries, agent loops, and multi-turn sessions multiply request volume. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+- Chat-heavy agents: Claude or Gemini
+- Research agents: Claude, Gemini, or retrieval-backed open models
+- Coding agents: fast open models plus validation, with Claude or Gemini as escalation
+- Multimodal agents: Gemini first
+- Low-budget experiments: Groq, Hugging Face, OpenRouter free routes
+For chat support and general assistant behavior, Claude is often best for writing quality and careful tone, while Gemini is an excellent all-rounder with stronger multimodal upside. For research copilots, both are strong, but Claude often shines on synthesis-heavy prompts. For coding helpers, strong open models can be surprisingly competitive when you add retrieval, tests, and structured validation. ([docs.anthropic.com](https://docs.anthropic.com/en/api/rate-limits?utm_source=<set>
+- Best for multimodal assistance: Gemini
+- Best budget experiment: Groq-hosted or Hugging Face-routed open models
+- Best retrieval-oriented enterprise flavor: Cohere
+RAG changes the choice because retrieval reduces the need for one model to "know everything." That often makes open models more viable than people expect. ([docs.cohere.com](https://docs.cohere.com/v1/docs/going-live?utm_source=<set>
+Tool-using agents depend on reliable formatting, low retry rates, and predictable function-calling behavior. Gemini deserves a prominent place here because multimodal handling is a core part of the platform, but Claude and open-model stacks can still work well for document tools, browser agents, support triage, and form-filling assistants when you constrain the task carefully. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+Many teams eventually mix models: a fast open model for routing or first pass, a stronger reasoning model for hard cases, and a fallback route for resilience. This can reduce cost, keep latency low, and protect you from provider-specific outages or quota cliffs. OpenRouter's routing and fallback features make this pattern especially easy to prototype. ([github.com](https://github.com/mnfst/awesome-free-llm-apis))
+The workflow below is vendor-neutral. You can compare Gemini, Anthropic, Cohere, and open-model endpoints fairly by normalizing prompts and logging all runs in one place. Keep the eval set small and realistic so you learn faster. ([weave-docs.wandb.ai](https://weave-docs.wandb.ai/reference/gen_notebooks/intro_notebook/?utm_source=<set>
+        "prompt": "Summarize the trade-offs between Gemini, Claude, and open-model APIs in 4 bullets.",
+## Step 2: connect Gemini, Claude, and open-model endpoints
+The fairest setup keeps system prompts, user prompts, and retry policy aligned across providers. Because the repository notes that most listed endpoints are OpenAI SDK-compatible unless otherwise noted, a useful pattern is to normalize around one interface where possible and only branch where an official SDK is clearly better, such as Gemini or Anthropic. ([github.com](https://github.com/mnfst/awesome-free-llm-apis))
+pip install weave wandb openai anthropic google-genai cohere pydantic python-dotenv
+groq_client =<set>
+    api_key=<set>
+    base_url=<set>
+hf_client =<set>
+    api_key=<set>
+    base_url=<set>
+gemini_client =<set>
+def call_groq(prompt: str, model: str =<set>
+    response =<set>
+        "provider": "groq",
+    response =<set>
+        "provider": "huggingface",
+def call_gemini(prompt: str, model: str =<set>
+    response =<set>
+        "provider": "gemini",
+Weave traces are where this gets more useful than a spreadsheet. The docs show that Weave can automatically patch common LLM libraries such as `openai`, `anthropic`, `cohere`, and `mistral`, and that `@weave.op` can capture your own function-level workflow around them. That means you can inspect not just the final answer but also timing, retries, intermediate operations, and provider metadata in one place. ([weave-docs.wandb.ai](https://weave-docs.wandb.ai/guides/tracking/tracing?utm_source=<set>
+    if provider_name =<set>
+        result =<set>
+    elif provider_name =<set>
+        result =<set>
+    elif provider_name =<set>
+providers =<set>
+Once your runs are logged, choose a primary API for the narrowest real use case you care about, not for every possible benchmark category. Then choose a fallback provider and a reevaluation cadence. Monthly is a good default for free-tier experiments because quotas, model defaults, and policy behavior can change quickly. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+Why did your prototype work yesterday but fail today? Common reasons include rate caps, temporary queueing, model changes, provider-side throttling, or subtle output drift that only appears after repeated use. Anthropic documents rate-limit headers and usage tiers; Gemini publishes model-specific free-tier quotas; the repository lists many providers whose free quotas are modest by design. ([docs.anthropic.com](https://docs.anthropic.com/en/api/rate-limits?utm_source=<set>
+To avoid getting stuck with one provider, keep adapters thin, prompts portable, and eval data reusable. Provider-specific tool schemas, moderation rules, and formatting quirks create hidden switching costs. An adapter layer like the one above makes migration from Gemini to Claude or to open-model APIs slower than a config flip, but much less painful than a rewrite. ([github.com](https://github.com/mnfst/awesome-free-llm-apis))
+Routing layers such as OpenRouter can reduce some lock-in by standardizing access, but they introduce their own dependency and availability trade-offs. Use them as a portability tool, not as an excuse to skip direct evaluation of the providers underneath. ([github.com](https://github.com/mnfst/awesome-free-llm-apis))
+Gemini is one of the easiest starting points because it combines an official free tier, good docs, and a clear path from Google AI Studio to Google Cloud. Groq is another strong beginner option when speed matters. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+Is Gemini better than Anthropic for AI agents?  
+For multimodal and tool-heavy agent workflows, often yes. For writing-heavy, safety-sensitive, or careful reasoning tasks, Claude is often the better benchmark target. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+Sometimes, for small internal tools or controlled pilots. For public apps or unpredictable traffic, free-tier limits usually become a bottleneck quickly. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+Not automatically. Open models can improve control, but hosted open-model endpoints still have provider terms, logs, and routing behavior you must review. ([huggingface.co](https://huggingface.co/docs/api-inference/en/pricing?utm_source=<set>
+Groq and other speed-first open-model providers are often among the strongest choices for low-latency inference, but speed does not guarantee the best reasoning. ([github.com](https://github.com/mnfst/awesome-free-llm-apis))
+The best free LLM API depends on the task, not the loudest brand. Gemini is a strong default for multimodal experiments, Claude is excellent for safety-oriented reasoning and writing-heavy tasks, open models are great for flexibility and portability, and speed-first APIs like Groq are ideal for low-latency demos and agent loops. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+Before you implement anything real, verify current quotas, region restrictions, privacy terms, and upgrade paths on the provider pages. Free access is a great starting point, but disciplined evaluation is what turns it into a reliable build strategy. ([ai.google.dev](https://ai.google.dev/gemini-api/docs/quota?utm_source=<set>
+HUGGINGFACE_API_KEY=<set>
