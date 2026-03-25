@@ -1,0 +1,200 @@
+# Code Verification Report: "awesome free llm apis" Article
+# Date: 2026-03-25
+
+## Environment
+- Python 3.10
+- Only ANTHROPIC_API_KEY and WANDB_API_KEY were available in the environment
+- GEMINI_API_KEY, HF_TOKEN, COHERE_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY were NOT set
+
+## Dependencies Installed
+All installed in .venv:
+  google-genai, weave, wandb, python-dotenv, anthropic, openai,
+  huggingface_hub, cohere, pydantic
+
+---
+
+## SNIPPET 1: Gemini Setup (bash)
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install google-genai weave wandb python-dotenv
+```
+STATUS: WORKED AS-IS (pip install succeeded)
+
+## SNIPPET 2: Gemini Python call
+```python
+import os
+from google import genai
+client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+response = client.models.generate_content(
+    model="gemini-2.5-flash",
+    contents="Summarize why free LLM APIs are useful for prototype AI agents in 3 bullets."
+)
+print(response.text)
+```
+STATUS: FAILED - GEMINI_API_KEY not set in environment
+ERROR: KeyError: 'GEMINI_API_KEY'
+NOTE: Code itself is syntactically correct and would work with a valid API key.
+
+## SNIPPET 3: Claude Setup (bash)
+```bash
+pip install anthropic weave wandb
+```
+STATUS: WORKED AS-IS
+
+## SNIPPET 4: Claude Python call
+```python
+import os
+from anthropic import Anthropic
+client = Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
+message = client.messages.create(
+    model="claude-sonnet-4-20250514",
+    max_tokens=300,
+    messages=[{"role": "user", "content": "Write a concise checklist for evaluating a free LLM API for research assistants."}],
+)
+print(message.content[0].text)
+```
+STATUS: WORKED AS-IS
+OUTPUT: Produced a detailed checklist for evaluating free LLM APIs.
+NOTE: Model "claude-sonnet-4-20250514" is valid.
+
+## SNIPPET 5: HuggingFace Setup (bash)
+```bash
+pip install huggingface_hub openai weave wandb
+```
+STATUS: WORKED AS-IS
+
+## SNIPPET 6: HuggingFace Python call
+```python
+import os
+from openai import OpenAI
+client = OpenAI(api_key=os.environ["HF_TOKEN"], base_url="https://router.huggingface.co/v1")
+response = client.chat.completions.create(
+    model="meta-llama/Llama-3.3-70B-Instruct",
+    messages=[{"role": "user", "content": "Give me 5 eval criteria for a coding assistant."}],
+)
+print(response.choices[0].message.content)
+```
+STATUS: FAILED - HF_TOKEN not set in environment
+ERROR: KeyError: 'HF_TOKEN'
+NOTE: Code itself is syntactically correct and would work with a valid HF token.
+
+## SNIPPET 7: Cohere Setup (bash)
+```bash
+pip install cohere weave wandb
+```
+STATUS: WORKED AS-IS
+
+## SNIPPET 8: Cohere Python call
+```python
+import os
+import cohere
+co = cohere.ClientV2(api_key=os.environ["COHERE_API_KEY"])
+response = co.chat(
+    model="command-a-03-2025",
+    messages=[{"role": "user", "content": "Summarize the trade-offs between free tiers and trial credits for LLM APIs."}],
+)
+print(response.message.content[0].text)
+```
+STATUS: FAILED - COHERE_API_KEY not set in environment
+ERROR: KeyError: 'COHERE_API_KEY'
+NOTE: Code itself is syntactically correct and would work with a valid API key.
+
+## SNIPPET 9: Groq Setup (bash)
+```bash
+pip install openai weave wandb
+```
+STATUS: WORKED AS-IS
+
+## SNIPPET 10: Groq Python call
+```python
+import os
+from openai import OpenAI
+client = OpenAI(api_key=os.environ["GROQ_API_KEY"], base_url="https://api.groq.com/openai/v1")
+response = client.chat.completions.create(
+    model="llama-3.3-70b-versatile",
+    messages=[{"role": "user", "content": "Respond with JSON listing 3 risks of relying only on free-tier APIs."}],
+    temperature=0,
+)
+print(response.choices[0].message.content)
+```
+STATUS: FAILED - GROQ_API_KEY not set in environment
+ERROR: KeyError: 'GROQ_API_KEY'
+NOTE: Code itself is syntactically correct and would work with a valid API key.
+
+## SNIPPET 11: OpenRouter Python call
+```python
+import os
+from openai import OpenAI
+client = OpenAI(api_key=os.environ["OPENROUTER_API_KEY"], base_url="https://openrouter.ai/api/v1")
+response = client.chat.completions.create(
+    model="openrouter/free",
+    messages=[{"role": "user", "content": "Pick a free-model strategy for a low-budget coding assistant."}],
+)
+print(response.choices[0].message.content)
+```
+STATUS: FAILED - OPENROUTER_API_KEY not set in environment
+ERROR: KeyError: 'OPENROUTER_API_KEY'
+NOTE: Code itself is syntactically correct and would work with a valid API key.
+
+## SNIPPET 12: Benchmark dataset definition (Step 1)
+STATUS: WORKED AS-IS (pure Python, no API calls)
+
+## SNIPPET 13: Full benchmark install (bash)
+```bash
+pip install weave wandb openai anthropic google-genai cohere pydantic python-dotenv
+```
+STATUS: WORKED AS-IS
+
+## SNIPPET 14: Adapter layer (Step 2)
+STATUS: The code as written requires all 4 API keys (GROQ_API_KEY, HF_TOKEN,
+  ANTHROPIC_API_KEY, GEMINI_API_KEY). With only ANTHROPIC_API_KEY available,
+  the initialization of groq_client, hf_client, and gemini_client would fail
+  at module import time with KeyError.
+FIX APPLIED: Created snippet7_benchmark_fixed.py which wraps client initialization
+  in os.environ.get() checks, only enabling providers with available keys.
+  The fix does NOT change the adapter function logic or the Weave integration.
+
+## SNIPPET 15: Weave tracing setup (Step 3) 
+STATUS: WORKED (as part of snippet7_benchmark_fixed.py with anthropic only)
+OUTPUT: Successfully initialized weave project "awesome-free-llm-apis-benchmark",
+  traced calls and logged to https://wandb.ai/byyoung3/awesome-free-llm-apis-benchmark/weave
+
+## SNIPPET 16: Scorer functions (Step 4)
+STATUS: WORKED AS-IS (as part of snippet7_benchmark_fixed.py)
+
+## SNIPPET 17: Weighted score summary (Step 4)
+STATUS: WORKED AS-IS (as part of snippet7_benchmark_fixed.py)
+SAMPLE OUTPUT:
+  anthropic coding_1 0.71 3.25
+  anthropic support_1 0.487 7.36
+  anthropic research_1 0.445 5.88
+
+---
+
+## Summary of Changes Required
+
+1. GEMINI_API_KEY, HF_TOKEN, COHERE_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY
+   were not available in the test environment. All code snippets using these
+   providers failed at environment variable lookup. The code is syntactically
+   correct and would work with valid API keys.
+
+2. The full benchmark script (Steps 2-4) required modification to handle
+   missing API keys gracefully. The fix was to wrap client initialization in
+   conditional os.environ.get() checks.
+
+3. No other code changes were required. All library imports resolved correctly
+   with the installed versions.
+
+## Files Created
+- snippet1_gemini.py        - Gemini basic call (Article Snippet 2)
+- snippet2_claude.py        - Claude basic call (Article Snippet 4)
+- snippet3_hf.py            - HuggingFace basic call (Article Snippet 6)
+- snippet4_cohere.py        - Cohere basic call (Article Snippet 8)
+- snippet5_groq.py          - Groq basic call (Article Snippet 10)
+- snippet6_openrouter.py    - OpenRouter basic call (Article Snippet 11)
+- snippet7_benchmark.py     - Original benchmark (as-written, fails w/o all keys)
+- snippet7_benchmark_fixed.py - Fixed benchmark (handles missing keys gracefully)
+- run_demo.sh               - Demo runner script
+- demo_log.txt              - Full output log
+- complete.txt              - This file

@@ -1,0 +1,107 @@
+=== SNIPPET 1: Gemini Basic Call ===
+Traceback (most recent call last):
+  File "/root/repo/snippet1_gemini.py", line 4, in <module>
+    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+  File "/root/.pyenv/versions/3.10.14/lib/python3.10/os.py", line 680, in __getitem__
+    raise KeyError(key) from None
+KeyError: 'GEMINI_API_KEY'
+FAILED (expected - GEMINI_API_KEY not set)
+
+=== SNIPPET 2: Claude Basic Call ===
+# Free LLM API Evaluation Checklist for Research Assistants
+
+## **Technical Capabilities**
+- [ ] Supports required input/output formats (text, citations, structured data)
+- [ ] Handles long-form content and academic documents
+- [ ] Provides consistent, coherent responses
+- [ ] Offers adjustable parameters (temperature, max tokens)
+
+## **Usage Limits & Access**
+- [ ] Daily/monthly request limits meet research needs
+- [ ] Rate limiting allows reasonable workflow pace
+- [ ] Authentication process is straightforward
+- [ ] No unexpected usage restrictions or blackouts
+
+## **Academic Features**
+- [ ] Can process and cite sources accurately
+- [ ] Handles technical/scientific terminology well
+- [ ] Supports multiple languages if needed
+- [ ] Maintains factual accuracy in specialized domains
+
+## **Integration & Workflow**
+- [ ] API documentation is clear and complete
+- [ ] Compatible with existing research tools
+- [ ] Reliable uptime and response speeds
+- [ ] Easy to implement in scripts/applications
+
+## **Data & Ethics**
+- [ ] Clear data usage and retention policies
+- [ ] Appropriate privacy protections for research data
+- [ ] Transparent about training data sources
+- [ ] Allows commercial/academic use as needed
+
+## **Support & Reliability**
+- [ ] Responsive developer support or community
+
+=== SNIPPET 3: HuggingFace Basic Call ===
+Traceback (most recent call last):
+  File "/root/repo/snippet3_hf.py", line 5, in <module>
+    api_key=os.environ["HF_TOKEN"],
+  File "/root/.pyenv/versions/3.10.14/lib/python3.10/os.py", line 680, in __getitem__
+    raise KeyError(key) from None
+KeyError: 'HF_TOKEN'
+FAILED (expected - HF_TOKEN not set)
+
+=== SNIPPET 4: Cohere Basic Call ===
+Traceback (most recent call last):
+  File "/root/repo/snippet4_cohere.py", line 4, in <module>
+    co = cohere.ClientV2(api_key=os.environ["COHERE_API_KEY"])
+  File "/root/.pyenv/versions/3.10.14/lib/python3.10/os.py", line 680, in __getitem__
+    raise KeyError(key) from None
+KeyError: 'COHERE_API_KEY'
+FAILED (expected - COHERE_API_KEY not set)
+
+=== SNIPPET 5: Groq Basic Call ===
+Traceback (most recent call last):
+  File "/root/repo/snippet5_groq.py", line 5, in <module>
+    api_key=os.environ["GROQ_API_KEY"],
+  File "/root/.pyenv/versions/3.10.14/lib/python3.10/os.py", line 680, in __getitem__
+    raise KeyError(key) from None
+KeyError: 'GROQ_API_KEY'
+FAILED (expected - GROQ_API_KEY not set)
+
+=== SNIPPET 6: OpenRouter Basic Call ===
+Traceback (most recent call last):
+  File "/root/repo/snippet6_openrouter.py", line 5, in <module>
+    api_key=os.environ["OPENROUTER_API_KEY"],
+  File "/root/.pyenv/versions/3.10.14/lib/python3.10/os.py", line 680, in __getitem__
+    raise KeyError(key) from None
+KeyError: 'OPENROUTER_API_KEY'
+FAILED (expected - OPENROUTER_API_KEY not set)
+
+=== SNIPPET 7: Full Benchmark (Weave) ===
+[36m[1mweave[0m: Logged in as Weights & Biases user: byyoung3.
+[36m[1mweave[0m: View Weave data at https://wandb.ai/byyoung3/awesome-free-llm-apis-benchmark/weave
+[36m[1mweave[0m: 🍩 https://wandb.ai/byyoung3/awesome-free-llm-apis-benchmark/r/call/019d276c-610e-7c1a-9fbc-a681b0c2a379
+[36m[1mweave[0m: 🍩 https://wandb.ai/byyoung3/awesome-free-llm-apis-benchmark/r/call/019d276c-7dcd-7493-9e75-cf02e5e9cbed
+[36m[1mweave[0m: 🍩 https://wandb.ai/byyoung3/awesome-free-llm-apis-benchmark/r/call/019d276c-94c6-711e-8f66-ff5df1273aea
+Running benchmark with available providers: ['anthropic']
+anthropic support_1 ok
+anthropic research_1 ok
+anthropic coding_1 ok
+
+--- Scored Results ---
+anthropic coding_1 0.71 3.2495100498199463
+anthropic support_1 0.487 7.356679201126099
+anthropic research_1 0.445 5.879296541213989
+[36m[1mweave[0m: 🍩 https://wandb.ai/byyoung3/awesome-free-llm-apis-benchmark/r/call/019d276c-a17f-7abb-859d-b1df81997197
+[36m[1mweave[0m: 🍩 https://wandb.ai/byyoung3/awesome-free-llm-apis-benchmark/r/call/019d276c-a194-76de-b46e-fdd12b710ea9
+[36m[1mweave[0m: 🍩 https://wandb.ai/byyoung3/awesome-free-llm-apis-benchmark/r/call/019d276c-a190-713f-b6fe-2a67d73bd72a
+[36m[1mweave[0m: 🍩 https://wandb.ai/byyoung3/awesome-free-llm-apis-benchmark/r/call/019d276c-a179-7a86-aa3f-eecc7a86d0f6
+[36m[1mweave[0m: 🍩 https://wandb.ai/byyoung3/awesome-free-llm-apis-benchmark/r/call/019d276c-a192-7c79-8e05-541eb24f8691
+[36m[1mweave[0m: 🍩 https://wandb.ai/byyoung3/awesome-free-llm-apis-benchmark/r/call/019d276c-a18c-741a-be4f-1497d93ec072
+[36m[1mweave[0m: 🍩 https://wandb.ai/byyoung3/awesome-free-llm-apis-benchmark/r/call/019d276c-a187-76bb-92d7-370a7b50c01e
+[36m[1mweave[0m: 🍩 https://wandb.ai/byyoung3/awesome-free-llm-apis-benchmark/r/call/019d276c-a192-7d66-a6b5-f7074191a7fc
+[36m[1mweave[0m: 🍩 https://wandb.ai/byyoung3/awesome-free-llm-apis-benchmark/r/call/019d276c-a194-7f3c-998c-cd83661fa7f7
+
+=== ALL DONE ===
